@@ -7,8 +7,10 @@
 <script>
   // ParticleGym's documentation moved when its repository was renamed (2026-12-04): keep old deep links working.
   (function () {
-    var m = location.pathname.match(/^\/particlegym(\/.*)?$/i);
-    if (m) location.replace("/ParticleGym-Crunch-George-Karniadakis" + (m[1] || "/") + location.search + location.hash);
+    // Also catch the new address typed in lower case: Pages paths are case-sensitive, GitHub's repo URLs are not.
+    var base = "/ParticleGym-Crunch-George-Karniadakis", p = location.pathname;
+    var m = p.match(/^\/particlegym(\/.*)?$/i) || p.match(/^\/particlegym-crunch-george-karniadakis(\/.*)?$/i);
+    if (m && p.indexOf(base) !== 0) location.replace(base + (m[1] || "/") + location.search + location.hash);
   })();
 </script>
 </head>
